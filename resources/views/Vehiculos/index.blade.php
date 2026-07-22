@@ -1,61 +1,82 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Vehículos</title>
-</head>
-<body>
+@extends('layouts.app')
 
-<h1>Lista de Vehículos</h1>
+@section('content')
 
-<a href="{{ route('vehiculos.create') }}">Nuevo Vehículo</a>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Lista de Vehículos</h2>
 
-<br><br>
+    <a href="{{ route('vehiculos.create') }}" class="btn btn-primary">
+        + Nuevo Vehículo
+    </a>
+</div>
 
-<table border="1">
+<div class="card shadow">
+    <div class="card-body">
 
-<tr>
-    <th>Placa</th>
-    <th>Marca</th>
-    <th>Modelo</th>
-    <th>Color</th>
-    <th>Año</th>
-    <th>Acciones</th>
-</tr>
+        <table class="table table-bordered table-hover">
 
-@foreach($vehiculos as $vehiculo)
+            <thead class="table-dark">
+                <tr>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Color</th>
+                    <th>Año</th>
+                    <th width="200">Acciones</th>
+                </tr>
+            </thead>
 
-<tr>
+            <tbody>
 
-<td>{{ $vehiculo->placa }}</td>
-<td>{{ $vehiculo->marca }}</td>
-<td>{{ $vehiculo->modelo }}</td>
-<td>{{ $vehiculo->color }}</td>
-<td>{{ $vehiculo->anio }}</td>
+                @forelse($vehiculos as $vehiculo)
 
-<td>
+                <tr>
+                    <td>{{ $vehiculo->placa }}</td>
+                    <td>{{ $vehiculo->marca }}</td>
+                    <td>{{ $vehiculo->modelo }}</td>
+                    <td>{{ $vehiculo->color }}</td>
+                    <td>{{ $vehiculo->anio }}</td>
 
-<a href="{{ route('vehiculos.edit',$vehiculo->id) }}">
-Editar
-</a>
+                    <td>
 
-<form action="{{ route('vehiculos.destroy',$vehiculo->id) }}" method="POST">
+                        <a href="{{ route('vehiculos.edit', $vehiculo->id) }}"
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
 
-@csrf
-@method('DELETE')
+                        <form action="{{ route('vehiculos.destroy', $vehiculo->id) }}"
+                              method="POST"
+                              class="d-inline">
 
-<button type="submit">
-Eliminar
-</button>
+                            @csrf
+                            @method('DELETE')
 
-</form>
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Eliminar vehículo?')">
+                                Eliminar
+                            </button>
 
-</td>
+                        </form>
 
-</tr>
+                    </td>
+                </tr>
 
-@endforeach
+                @empty
 
-</table>
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No hay vehículos registrados
+                    </td>
+                </tr>
 
-</body>
-</html>
+                @endforelse
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+@endsection
